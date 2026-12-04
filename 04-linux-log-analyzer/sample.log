@@ -1,0 +1,20 @@
+2026-11-30 09:00:01 INFO web-app Server started on port 8080
+2026-11-30 09:00:05 INFO db-service Connected to database
+2026-11-30 09:01:12 INFO web-app GET /home 200
+2026-11-30 09:01:45 WARNING web-app Slow response: 2300ms on /search
+2026-11-30 09:02:10 INFO payment-service Payment accepted for order 1001
+2026-11-30 09:03:33 ERROR payment-service Database connection timeout after 30s
+2026-11-30 09:03:40 INFO web-app GET /cart 200
+2026-11-30 09:04:02 WARNING db-service Disk usage at 85%
+2026-11-30 09:05:15 ERROR web-app Unhandled exception in checkout handler
+2026-11-30 09:05:16 INFO web-app GET /checkout 500
+2026-11-30 09:06:20 INFO auth-service User alice logged in
+2026-11-30 09:07:01 WARNING auth-service Failed login attempt for user bob
+2026-11-30 09:07:09 WARNING auth-service Failed login attempt for user bob
+2026-11-30 09:07:30 ERROR auth-service Account locked: bob
+2026-11-30 09:08:11 INFO payment-service Payment accepted for order 1002
+2026-11-30 09:09:45 ERROR payment-service Database connection timeout after 30s
+2026-11-30 09:10:03 INFO db-service Backup completed
+2026-11-30 09:11:27 WARNING web-app Slow response: 3100ms on /checkout
+2026-11-30 09:12:00 INFO web-app GET /home 200
+2026-11-30 09:12:30 ERROR db-service Connection pool exhauste

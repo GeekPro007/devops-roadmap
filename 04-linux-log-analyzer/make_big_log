@@ -1,0 +1,25 @@
+import os
+import random
+from datetime import datetime, timedelta
+
+random.seed(42)
+services = ["web-app", "db-service", "payment-service", "auth-service"]
+infos = ["GET /home 200", "GET /cart 200", "User logged in", "Payment accepted", "Backup completed"]
+warns = ["Slow response: 2500ms", "Disk usage at 85%", "Failed login attempt", "Retrying request"]
+errs = ["Database connection timeout after 30s", "Unhandled exception in checkout handler",
+        "Connection pool exhausted", "Payment gateway unreachable", "Out of memory"]
+
+os.makedirs("logs", exist_ok=True)
+t = datetime(2026, 11, 30, 0, 0, 0)
+with open("logs/app.log", "w") as f:
+    for _ in range(5000):
+        t += timedelta(seconds=random.randint(1, 30))
+        r = random.random()
+        if r < 0.80:
+            level, msg = "INFO", random.choice(infos)
+        elif r < 0.93:
+            level, msg = "WARNING", random.choice(warns)
+        else:
+            level, msg = "ERROR", random.choice(errs)
+        f.write(f"{t:%Y-%m-%d %H:%M:%S} {level} {random.choice(services)} {msg}\n")
+print("Wrote logs/app.log")
